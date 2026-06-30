@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Agency 2099 - وكالة الأصول الرقمية</title>
+    <!-- ربط ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <header>
+        <div>
+            <h1>⍟ وكالة الأصول</h1>
+            <small id="status-bar">الوضع: غير متصل</small>
+        </div>
+        <div>
+            <button id="auth-btn" onclick="toggleAuth()">تسجيل الدخول</button>
+        </div>
+    </header>
+
+    <!-- قسم المصادقة -->
+    <div id="auth-section" class="glass-card hidden">
+        <div class="grid-2">
+            <div>
+                <h3>إنشاء حساب جديد</h3>
+                <input type="text" id="reg-user" placeholder="اسم المستخدم">
+                <input type="password" id="reg-pass" placeholder="كلمة المرور">
+                <input type="text" id="reg-ref" placeholder="كود الوسيط (إن وجد)">
+                <button onclick="register()">إنشاء الحساب</button>
+            </div>
+            <div>
+                <h3>تسجيل الدخول</h3>
+                <input type="text" id="login-user" placeholder="اسم المستخدم">
+                <input type="password" id="login-pass" placeholder="كلمة المرور">
+                <button onclick="login()">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content" class="hidden">
+        <!-- عارض التصاميم -->
+        <h2>📂 آخر التصاميم المنشورة</h2>
+        <div id="gallery" class="grid-3"></div>
+
+        <hr>
+
+        <!-- لوحة الطلبات (P2P) -->
+        <h2>💼 طلباتي ولوحة P2P</h2>
+        <div id="orders-list" class="grid-2"></div>
+
+        <hr>
+
+        <!-- نظام الإحالة والعمولة -->
+        <h2>🔗 نظام الإحالة (عمولة 7% USDT)</h2>
+        <div class="glass-card" style="background:#1e272e;">
+            <div class="grid-2">
+                <div>
+                    <strong>كود الإحالة الخاص بي:</strong> <span id="my-ref" style="color:var(--accent);">---</span>
+                    <br><small>ارسل هذا الكود للناس ليسجلوا عن طريقك.</small>
+                </div>
+                <div>
+                    <strong>محفظة USDT الخاصة بي:</strong>
+                    <input type="text" id="aff-usdt" placeholder="ضع عنوان TRC20 الخاص بك هنا" onchange="updateUSDT()">
+                    <small>لن يتم صرف عمولتك إلا بوضع هذا العنوان.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- صندوق المسؤول السري -->
+        <div id="admin-trigger" onclick="adminTrigger()">[ إدارة النظام ]</div>
+        <div id="admin-panel" class="glass-card hidden" style="border: 2px solid var(--danger);">
+            <h3 style="color:var(--danger);">🔒 لوحة تحكم المسؤول (مقفلة)</h3>
+            <input type="password" id="admin-pass" placeholder="كلمة المرور السرية">
+            <button onclick="verifyAdmin()">فتح النظام</button>
+            <div id="admin-content" class="hidden" style="margin-top:15px;">
+                <h4>سجل جميع الطلبات:</h4>
+                <pre id="admin-logs" style="background:#000; padding:15px; border-radius:8px; color:#0f0; direction:ltr; overflow-x:auto; text-align:left;"></pre>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ربط ملف البرمجة (JavaScript) -->
+<script src="app.js"></script>
+</body>
+</html>
